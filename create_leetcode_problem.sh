@@ -1,88 +1,82 @@
 #!/bin/bash
+#
+# 問題を解き始めるときに使う。problems/<番号>_<タイトル>/solution.php を白紙で用意する。
+#
+# 使い方:
+#   ./create_leetcode_problem.sh 242              # 解いたことのある問題、または problem_list.md にある問題
+#   ./create_leetcode_problem.sh 217 "Contains Duplicate"   # どちらにもない問題はタイトルを付ける
+#
+#   ./create_leetcode_problem.sh --ts 242         # TypeScript で解くとき（solution.ts を用意する）
+#
+# すでに解答がある場合は白紙に戻す（前の解答は git の履歴に残る）。もう片方の言語の解答には触らない。
 
-# 引数チェック
-if [ $# -lt 4 ]; then
-  echo "Usage  : ./create_leetcode_problem.sh <ProblemNumber> <ProblemTitle> <Difficulty> <Tag1> [Tag2] [Tag3] ..."
-  echo "Example: ./create_leetcode_problem.sh 1768 'Merge Strings Alternately' e 'Two Pointers' 'String'"
-  echo "Difficulty: e (Easy), m (Medium), h (Hard)"
+set -e
+cd "$(dirname "$0")"
+
+EXT=php
+if [ "$1" = "--ts" ]; then EXT=ts; shift; fi
+
+NUMBER=$1
+TITLE=$2
+
+if ! [[ "$NUMBER" =~ ^[0-9]+$ ]]; then
+  echo "使い方: ./create_leetcode_problem.sh [--ts] <問題番号> [タイトル]"
   exit 1
 fi
 
-# 引数を処理
-PROBLEM_NUMBER=$1
-PROBLEM_TITLE="$2"
-DIFFICULTY="$3"
-shift 3
-TAGS=("$@")
+# 既存のフォルダを探す
+DIR=""
+for d in problems/"${NUMBER}"_*/; do
+  if [ -d "$d" ]; then DIR="${d%/}"; break; fi
+done
 
-# 難易度の妥当性チェック
-case "$DIFFICULTY" in
-    "e"|"m"|"h") ;;
-    *)
-        echo "Invalid difficulty: $DIFFICULTY"
-        echo "Use: e (Easy), m (Medium), h (Hard)"
-        exit 1
-        ;;
-esac
+URL=""
+if [ -n "$DIR" ]; then
+  # 既存の問題：タイトルと URL を README か前の解答から取る
+  for f in "$DIR/README.md" "$DIR/solution.php" "$DIR/solution.ts"; do
+    [ -f "$f" ] || continue
+    [ -n "$TITLE" ] || TITLE=$(sed -n -e "s/^# LeetCode ${NUMBER} - //p" -e "s/^ \* LeetCode Problem: ${NUMBER}\. //p" -e "s/^ \* ${NUMBER}\. //p" "$f" | head -n 1)
+    [ -n "$URL" ] || URL=$(grep -o 'https://leetcode.com/problems/[^) ]*' "$f" | head -n 1 || true)
+  done
+fi
 
-# スネークケースのフォルダ名生成
-FOLDER_NAME="problems/$(echo "${PROBLEM_NUMBER}_$(echo "$PROBLEM_TITLE" | tr '[:upper:]' '[:lower:]' | sed 's/ /_/g')")"
+# problem_list.md からタイトルを取る（末尾の (new) や (x) は除く）
+if [ -z "$TITLE" ]; then
+  TITLE=$(sed -n "s/^ *- \[.\] ${NUMBER} \(.*\)$/\1/p" problem_list.md | sed -e 's/ *(new)//' -e 's/ *(x)//' | head -n 1)
+fi
 
-# LeetCode URL用スラッグ生成
-LEETCODE_SLUG=$(echo "$PROBLEM_TITLE" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
-LEETCODE_URL="https://leetcode.com/problems/${LEETCODE_SLUG}/"
+if [ -z "$TITLE" ]; then
+  echo "❌ ${NUMBER} のタイトルが見つかりません。タイトルを付けて実行してください。"
+  echo "例: ./create_leetcode_problem.sh ${NUMBER} \"Two Sum\""
+  exit 1
+fi
 
-# フォルダ作成
-mkdir -p "$FOLDER_NAME"
+# 記号を除いてフォルダ名と URL を作る
+CLEAN=$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9 -]//g')
+[ -n "$DIR" ] || DIR="problems/${NUMBER}_$(echo "$CLEAN" | tr -s ' ' '_')"
+[ -n "$URL" ] || URL="https://leetcode.com/problems/$(echo "$CLEAN" | tr -s ' ' '-' | tr -s '-')/"
 
-# solution.php 作成
-cat <<EOF > "$FOLDER_NAME/solution.php"
-<?php
+FILE="$DIR/solution.$EXT"
+
+# コミットしていない解答は消さない
+if [ -f "$FILE" ] && [ -n "$(git status --porcelain -- "$FILE")" ]; then
+  echo "❌ $FILE にコミットしていない変更があります。先に ./update_solution.sh ${NUMBER} を実行してください。"
+  exit 1
+fi
+
+mkdir -p "$DIR"
+: > "$FILE"
+[ "$EXT" = ts ] || echo '<?php' > "$FILE"
+cat >> "$FILE" <<EOF
 /**
- * LeetCode Problem: ${PROBLEM_NUMBER}. ${PROBLEM_TITLE}
- * ${LEETCODE_URL}
+ * ${NUMBER}. ${TITLE}
+ * ${URL}
  *
- * Solution by Takanori Kaitani
+ * 時間計算量: O()
+ * 空間計算量: O()
  */
 
 EOF
 
-# README.md 作成
-cat <<EOF > "$FOLDER_NAME/README.md"
-# LeetCode ${PROBLEM_NUMBER} - ${PROBLEM_TITLE}
-
-## Problem  
-- [LeetCode Link](${LEETCODE_URL})
-
-## My Solution
-
-### Code
-- [solution.php](./solution.php)
-- 
-
-### Time & Space Complexity
-- Time  : \$O(n)\$
-- Space : \$O(1)\$
-EOF
-
-echo "✅ Folder created: $FOLDER_NAME"
-
-# タグの更新
-echo "🏷️  Updating tags..."
-if [ -x "./leetcode-tag-updater/update_tags.sh" ]; then
-    # update_tags.shは相対パスでproblemsディレクトリを参照するので、
-    # カレントディレクトリをleetcode-tag-updaterに変更して実行
-    (cd "./leetcode-tag-updater" && ./update_tags.sh "$PROBLEM_NUMBER" "$DIFFICULTY" "${TAGS[@]}")
-    echo "✅ Tags updated successfully"
-else
-    echo "⚠️  Tag updater script not found or not executable"
-    echo "Please run manually: cd leetcode-tag-updater && ./update_tags.sh $PROBLEM_NUMBER $DIFFICULTY ${TAGS[*]}"
-fi
-
-# Git操作（コミットとPush）
-# update_solution.sh 内で push するので、ここではコメントアウト
-# git add "$FOLDER_NAME"
-# git commit -m "Add solution for ${PROBLEM_NUMBER}: ${PROBLEM_TITLE}"
-# git push
-
-# echo "🚀 Git pushed!"
+echo "✅ $FILE"
+echo "🔗 $URL"

@@ -10,11 +10,22 @@ My daily LeetCode practice, written in **PHP** and **TypeScript**.
 
 ```
 problems/{number}_{title}/
-├── README.md       # Problem link and notes
-├── solution.php    # PHP solution (LeetCode 75)
-└── solution.ts     # TypeScript solution
+├── solution.php    # PHP solution (used for all problems from January 2027)
+├── solution.ts     # TypeScript solution (September 2025 - May 2026)
+└── README.md       # Problem link and notes (only for problems solved before 2027)
 ```
 
-- `problem_list.md` — daily practice log
+- `problem_list.md` — current plan and daily practice log
 - `notes/` — notes on patterns (e.g. binary search templates)
-- `create_leetcode_problem.sh`, `add_ts_solution.sh` — scripts to set up a new problem folder
+- `tags/` — problems by topic (only for problems solved before 2027)
+
+## Usage
+
+```
+./create_leetcode_problem.sh 242   # start: create a blank solution.php
+./update_solution.sh 242           # finish: commit and push the solution and problem_list.md
+```
+
+- For a problem that is not in `problems/` or `problem_list.md`, add the title: `./create_leetcode_problem.sh 217 "Contains Duplicate"`
+- When retrying a problem, the previous solution is blanked. It stays in the git history.
+- Use `--ts` to solve in TypeScript.

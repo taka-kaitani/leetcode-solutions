@@ -78,7 +78,7 @@
   - [ ] 118 Pascal's Triangle (new)
   - [ ] 973 K Closest Points to Origin (new)
   - [ ] 36 Valid Sudoku (new)
-- [ ] SQL:
+- [ ] SQL (solve on the LeetCode site, no file needed):
   - [ ] 175 Combine Two Tables
   - [ ] 181 Employees Earning More Than Their Managers
   - [ ] 183 Customers Who Never Order
