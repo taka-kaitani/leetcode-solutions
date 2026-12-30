@@ -1,3 +1,91 @@
+# Interview Prep Plan (2027)
+
+- Solve in PHP, mostly retrying problems I have solved before
+- 25 minutes per problem. If not solved, read the answer, then write it again without looking
+- Mark problems that needed the answer with `(x)` and retry them in the last week
+
+| Week | Goal | Topics |
+|---|---|---|
+| - 01/03 | 10 | Array / Hash Map, Two Pointers / Sliding Window |
+| 01/04 - 01/10 | 15 | Stack / Linked List / Intervals, Binary Search / Heap, Tree / Graph |
+| 01/11 - 01/17 | 14 | DP / Backtracking, the rest, Mock test 1 |
+| 01/18 - 01/24 | 16 | Retry, Mock test 2 and 3 (+ 4 SQL problems) |
+
+## - 01/03 (10)
+- [ ] 01/01 (Fri):
+  - [ ] 1 Two Sum (new)
+  - [ ] 242 Valid Anagram
+  - [ ] 49 Group Anagrams
+  - [ ] 128 Longest Consecutive Sequence
+- [ ] 01/03 (Sun):
+  - [ ] 238 Product of Array Except Self
+  - [ ] 560 Subarray Sum Equals K
+  - [ ] 167 Two Sum II - Input Array Is Sorted
+  - [ ] 15 3Sum (new)
+  - [ ] 3 Longest Substring Without Repeating Characters
+  - [ ] 209 Minimum Size Subarray Sum
+
+## 01/04 - 01/10 (15)
+- [ ] 01/05 (Tue):
+  - [ ] 20 Valid Parentheses (new)
+  - [ ] 155 Min Stack
+  - [ ] 739 Daily Temperatures
+  - [ ] 206 Reverse Linked List
+  - [ ] 56 Merge Intervals
+- 01/06 (Wed): buffer
+- [ ] 01/07 (Thu):
+  - [ ] 704 Binary Search (new)
+  - [ ] 153 Find Minimum in Rotated Sorted Array
+  - [ ] 215 Kth Largest Element in an Array
+  - [ ] 347 Top K Frequent Elements
+  - [ ] 875 Koko Eating Bananas
+- [ ] 01/09 (Sat):
+  - [ ] 102 Binary Tree Level Order Traversal
+  - [ ] 98 Validate Binary Search Tree
+  - [ ] 200 Number of Islands
+  - [ ] 207 Course Schedule
+  - [ ] 994 Rotting Oranges
+
+## 01/11 - 01/17 (14, days to be decided)
+- [ ] Problems:
+  - [ ] 70 Climbing Stairs (new)
+  - [ ] 198 House Robber
+  - [ ] 322 Coin Change
+  - [ ] 53 Maximum Subarray
+  - [ ] 39 Combination Sum
+  - [ ] 22 Generate Parentheses
+  - [ ] 230 Kth Smallest Element in a BST
+  - [ ] 11 Container With Most Water
+  - [ ] 438 Find All Anagrams in a String
+  - [ ] 21 Merge Two Sorted Lists (new)
+  - [ ] 763 Partition Labels
+- [ ] Mock test 1 (3 problems in 60 minutes):
+  - [ ] 169 Majority Element (new)
+  - [ ] 54 Spiral Matrix (new)
+  - [ ] 713 Subarray Product Less Than K (new)
+
+## 01/18 - 01/24 (16, days to be decided)
+- [ ] Retry about 10 problems: the ones marked `(x)`, and these
+  - [ ] 73 Set Matrix Zeroes
+  - [ ] 189 Rotate Array
+  - [ ] 542 01 Matrix
+  - [ ] 45 Jump Game II
+- [ ] Mock test 2 (3 problems in 60 minutes):
+  - [ ] 125 Valid Palindrome (new)
+  - [ ] 34 Find First and Last Position of Element in Sorted Array (new)
+  - [ ] 75 Sort Colors (new)
+- [ ] Mock test 3 (3 problems in 60 minutes):
+  - [ ] 118 Pascal's Triangle (new)
+  - [ ] 973 K Closest Points to Origin (new)
+  - [ ] 36 Valid Sudoku (new)
+- [ ] SQL:
+  - [ ] 175 Combine Two Tables
+  - [ ] 181 Employees Earning More Than Their Managers
+  - [ ] 183 Customers Who Never Order
+  - [ ] 184 Department Highest Salary
+
+---
+
 # Problem List
 
 ## Dec
