@@ -14,7 +14,7 @@
 ## - 01/03 (10)
 - [ ] 01/01 (Fri):
   - [x] 1 Two Sum (new) (x)
-  - [ ] 242 Valid Anagram
+  - [x] 242 Valid Anagram
   - [ ] 49 Group Anagrams
   - [ ] 128 Longest Consecutive Sequence
 - [ ] 01/03 (Sun):
