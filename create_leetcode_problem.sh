@@ -72,8 +72,8 @@ cat >> "$FILE" <<EOF
  * ${NUMBER}. ${TITLE}
  * ${URL}
  *
- * 時間計算量: O()
- * 空間計算量: O()
+ * Time:  O()
+ * Space: O()
  */
 
 EOF

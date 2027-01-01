@@ -9,7 +9,7 @@ This is a LeetCode interview preparation repository. The user is preparing for c
 When reviewing solutions in the "LeetCode Review" chat, focus on **interview readiness**:
 
 1. **Correctness**: Verify the solution handles all cases correctly
-2. **Complexity Analysis**: Ensure the 時間計算量 / 空間計算量 lines are filled in and accurate. No other explanation is needed
+2. **Complexity Analysis**: Ensure the Time / Space complexity lines are filled in and accurate. No other explanation is needed
 3. **Interview Clarity**: Check if the solution is clear and easy to explain under pressure
    - Prefer simpler approaches over clever optimizations if equally valid
    - Flag overly complex code that would be hard to explain in 30 minutes

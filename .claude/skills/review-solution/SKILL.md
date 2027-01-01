@@ -19,7 +19,7 @@ Review a LeetCode solution through an **interview readiness** lens.
    - Are there any off-by-one errors or incorrect base cases?
 
 2. **Complexity Analysis**
-   - Are the 時間計算量 / 空間計算量 lines filled in and accurate?
+   - Are the Time / Space complexity lines filled in and accurate?
    - Is there a simpler approach with equivalent complexity?
 
 3. **Interview Clarity**

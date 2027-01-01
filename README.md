@@ -25,7 +25,7 @@ problems/{number}_{title}/
 2. `./create_leetcode_problem.sh 242` で白紙の `solution.php` を作る
 3. 25分で解く（表示された URL で提出する）
 4. 解けなければ解答を読み、何も見ずに書き直す
-5. 計算量の2行を埋める。必要なら Claude Code で `/review-solution 242`
+5. 計算量（Time / Space）を埋める。必要なら Claude Code で `/review-solution 242`
 6. `problem_list.md` にチェックを付ける。解答を見た問題には `(x)` も付ける
 7. `./update_solution.sh 242` で push する
 
