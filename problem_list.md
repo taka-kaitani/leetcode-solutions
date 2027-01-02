@@ -15,7 +15,7 @@
 - [ ] 01/01 (Fri):
   - [x] 1 Two Sum (new) (x)
   - [x] 242 Valid Anagram
-  - [ ] 49 Group Anagrams
+  - [x] 49 Group Anagrams (x)
   - [ ] 128 Longest Consecutive Sequence
 - [ ] 01/03 (Sun):
   - [ ] 238 Product of Array Except Self
