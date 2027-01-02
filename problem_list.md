@@ -12,11 +12,11 @@
 | 01/18 - 01/24 | 16 | Retry, Mock test 2 and 3 (+ 4 SQL problems) |
 
 ## - 01/03 (10)
-- [ ] 01/01 (Fri):
+- [x] 01/01 (Fri):
   - [x] 1 Two Sum (new) (x)
   - [x] 242 Valid Anagram
   - [x] 49 Group Anagrams (x)
-  - [ ] 128 Longest Consecutive Sequence
+  - [x] 128 Longest Consecutive Sequence (x)
 - [ ] 01/03 (Sun):
   - [ ] 238 Product of Array Except Self
   - [ ] 560 Subarray Sum Equals K
